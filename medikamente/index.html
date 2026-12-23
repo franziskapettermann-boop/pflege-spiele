@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zusatzspiele Medikamente</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:light;--ink:#242424;--navy:#0C3C5D;--muted:#5b6d7c;--line:#dde6ea;--or:#F56A00;--or2:#d95e00;--ok:#23722B;--okbg:#E6F4E4;--bad:#B42323;--badbg:#FBE6E6;--blue:#EEF3F7;--warm:#FFF4E8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F6F4F0;color:var(--ink);font:15px/1.5 "Segoe UI","Segoe UI Web (West European)",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body.embed{background:transparent}
+#app{max-width:1100px;margin:0 auto;padding:20px max(3vw,14px) 32px}
+body.embed #app{padding:0 0 8px}
+h1{font-size:30px;line-height:1.15;margin:0 0 4px;color:#16222a;font-weight:700}
+h2{font-size:19px;line-height:1.25;margin:0;color:var(--navy);font-weight:700}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:0 0 4px}
+.lead{font-size:15px;color:#33495c;margin:2px 0 12px;max-width:760px}
+.back{display:inline-block;font-size:14px;color:var(--navy);background:none;border:0;padding:0;margin:0 0 14px;cursor:pointer;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border:1px solid #c9d6df;border-radius:999px;background:#fff;color:var(--navy);font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--navy)}
+.btn.main{background:var(--or);border-color:var(--or);color:#fff;font-weight:600;border-radius:12px;font-size:15px;padding:9px 16px}
+.btn.main:hover{background:var(--or2)}
+.btn.on{background:var(--navy);border-color:var(--navy);color:#fff}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(9,60,98,.05);padding:16px;margin:0 0 12px}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.case{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--tf);border-radius:16px;padding:10px 12px;color:#13263a;text-align:left;font:inherit;cursor:pointer;width:100%}
+.case:hover{border-color:#b9cad5;border-left-color:var(--tf);box-shadow:0 2px 8px rgba(12,60,93,.07)}
+.thumb{flex:none;width:58px;height:58px;border-radius:12px;overflow:hidden;background:var(--tc);display:grid;place-items:center;color:var(--tf)}
+.thumb.ab{font-size:23px;font-weight:700;line-height:1;align-content:center;gap:3px}.thumb.ab small{font-size:12px;font-weight:600}
+.cb{flex:1;display:flex;flex-direction:column}
+.cb strong{color:var(--navy);font-size:15.5px;line-height:1.25}
+.cb small{color:var(--muted);font-size:13px;line-height:1.3}
+.cb em{font-style:normal;font-size:12px;color:#7d8b96;margin-top:2px}
+.cb em.done{color:var(--ok);font-weight:600}
+.arr{color:#9aa9b6;font-size:20px}
+.task{background:var(--blue);border-radius:12px;padding:10px 12px;margin:8px 0 12px;font-size:15px;color:#13263a}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bar b{color:var(--navy);font-size:15px}
+.pill{font-size:13px;color:var(--muted);background:var(--blue);border-radius:999px;padding:3px 10px}
+.scene svg{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);touch-action:manipulation;cursor:crosshair}
+.hit{fill:transparent;cursor:pointer}
+#marks{pointer-events:none}
+.pulse{fill:none;stroke:var(--or);animation:pu 1.6s ease-out}
+@keyframes pu{0%,60%{opacity:1}100%{opacity:0}}
+.note{font-size:13px;color:var(--muted)}
+.fb{border-radius:12px;padding:10px 12px;margin-top:10px;background:var(--warm);font-size:15px}
+.fb.good{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.q{margin-top:10px;border:1px solid var(--line);border-left:6px solid var(--or);border-radius:14px;padding:12px;background:#fff}
+.q p{margin:0 0 8px;font-weight:600;color:var(--navy)}
+.q .btn{display:flex;width:100%;justify-content:flex-start;text-align:left;border-radius:12px;margin:6px 0;line-height:1.3;min-height:44px}
+.q .btn.r{border-color:var(--ok);background:var(--okbg);color:#13263a}.q .btn.f{border-color:var(--bad);background:var(--badbg);color:#13263a}
+.found{margin:10px 0 0;padding-left:20px;font-size:14px}.found li{margin:4px 0}
+.prog{height:6px;background:var(--blue);border-radius:6px;overflow:hidden;margin:0 0 12px}.prog i{display:block;height:100%;background:var(--or);transition:width .3s}
+.wc{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 20px;min-height:180px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:18px;line-height:1.4;color:#13263a;touch-action:pan-y;user-select:none;transition:transform .2s;box-shadow:0 2px 10px rgba(9,60,98,.06)}
+.wc.drag{transition:none}
+.wc .st{position:absolute;top:10px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;opacity:0}
+.wc .st.y{right:12px;color:var(--ok);border:2px solid var(--ok)}.wc .st.n{left:12px;color:var(--bad);border:2px solid var(--bad)}
+.wc.res{font-size:15px;text-align:left;justify-content:flex-start}
+.wc.res.r{border-left:6px solid var(--ok)}.wc.res.f{border-left:6px solid var(--bad)}
+.verd{font-size:17px;font-weight:700;margin-bottom:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.two .btn{min-height:48px;font-weight:600;font-size:15px;border-radius:12px}
+.yes{color:var(--ok)!important;border-color:var(--ok)!important}.no{color:var(--bad)!important;border-color:var(--bad)!important}
+.tbar{height:5px;background:var(--blue);border-radius:5px;overflow:hidden;margin-top:8px}.tbar i{display:block;height:100%;background:var(--bad)}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.it{font:inherit;font-size:14px;text-align:left;line-height:1.3;padding:8px 12px;border-radius:12px;border:1px solid #c9d6df;background:#fff;color:#13263a;cursor:pointer;max-width:100%}
+.it.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px}
+.box{font:inherit;color:#13263a;text-align:left;background:#F8FAFB;border:1.5px dashed #b9cad5;border-radius:14px;padding:10px;min-height:84px;cursor:pointer}
+.box:hover{border-color:var(--navy)}
+.box b{display:block;font-size:14px;color:var(--navy);margin-bottom:4px}
+.box span{display:block;font-size:12.5px;background:#fff;border-radius:8px;padding:3px 7px;margin:4px 0;border-left:4px solid var(--ok)}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.res-card{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.stars{font-size:34px;letter-spacing:3px;color:#F5A300;line-height:1}
+.stars i{color:var(--line);font-style:normal}
+.res-card h2{font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:600px){h1{font-size:26px}.wc{font-size:17px;padding:22px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(()=>{
+const box=(x,y,w,h,t,u,f='#fff')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${f}" stroke="#22343C" stroke-width="1.5"/><text x="${x+w/2}" y="${y+h/2-(u?1:-4)}" text-anchor="middle" font-size="10" font-weight="700">${t}</text>${u?`<text x="${x+w/2}" y="${y+h/2+11}" text-anchor="middle" font-size="9">${u}</text>`:''}`;
+const richten=`<g font-family="Segoe UI,Arial,sans-serif" fill="#22343C">
+<rect width="400" height="260" fill="#EEF3F2"/><rect y="150" width="400" height="110" fill="#E3DCCD"/><path d="M0 150h400" stroke="#22343C" stroke-width="1.5"/>
+${box(10,10,128,92,'','')}<text x="18" y="26" font-size="11" font-weight="700">Medikationsplan</text><text x="18" y="41" font-size="10">Klaus Becker, 68 J.</text><text x="18" y="55" font-size="10" font-weight="700" fill="#A03A20">Allergie: Penicillin</text><text x="18" y="71" font-size="10">Metoprolol ret. 1-0-0-0</text><text x="18" y="84" font-size="10">Ramipril 5 mg 1-0-0-0</text><text x="18" y="97" font-size="10">Metamizol bei Bedarf</text>
+<rect x="152" y="10" width="106" height="92" rx="4" fill="#C9D3D6" stroke="#22343C" stroke-width="2"/><rect x="160" y="18" width="60" height="76" fill="#8E9DA2" stroke="#22343C"/><path d="M220 18l30 -4v84l-30 -4z" fill="#DDE4E6" stroke="#22343C" stroke-width="1.5"/>${box(166,60,48,30,'Morphin','10 mg')}<text x="190" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">BtM</text><g fill="none" stroke="#B8860B" stroke-width="3"><circle cx="236" cy="66" r="6"/><path d="M236 72v14h6"/></g>
+<rect x="276" y="10" width="114" height="50" rx="4" fill="#fff" stroke="#22343C" stroke-width="1.5"/><text x="333" y="30" text-anchor="middle" font-size="10">Raumtemperatur</text><text x="333" y="48" text-anchor="middle" font-size="14" font-weight="700">21 °C</text>
+<rect x="282" y="74" width="20" height="44" rx="4" fill="#DCEBF0" stroke="#22343C" stroke-width="1.5"/><rect x="286" y="66" width="12" height="8" fill="#22343C"/><text x="306" y="92" font-size="9">Hände-</text><text x="306" y="103" font-size="9">desinfektion</text><path d="M276 118h114" stroke="#22343C" stroke-width="1.5"/>
+${box(10,160,78,40,'Amoxicillin','1000 mg')}${box(10,208,78,40,'Ramipril','bis 10/2026')}
+<rect x="98" y="166" width="150" height="50" rx="5" fill="#DCE7EC" stroke="#22343C" stroke-width="1.5"/>${[0,1,2,3].map(i=>`<rect x="${103+i*36}" y="184" width="32" height="27" rx="2" fill="#fff" stroke="#22343C"/>`).join('')}<text x="173" y="179" text-anchor="middle" font-size="10" font-weight="700">Zimmer 12, Fenster</text><ellipse cx="119" cy="198" rx="9" ry="5" fill="#C7D9E0" stroke="#22343C"/>
+<circle cx="126" cy="238" r="7" fill="#fff" stroke="#22343C" stroke-width="1.5"/><path d="M119 238h14" stroke="#22343C"/>
+<path d="M170 226h44l-6 24h-32z" fill="#F4F4F0" stroke="#22343C" stroke-width="1.5"/><path d="M200 228l16 -18" stroke="#22343C" stroke-width="5" stroke-linecap="round"/><text x="192" y="243" text-anchor="middle" font-size="9">Pulver</text>${box(222,222,70,28,'Metoprolol','retard')}
+<rect x="262" y="172" width="22" height="38" rx="3" fill="#9A6330" stroke="#22343C" stroke-width="1.5"/><rect x="267" y="162" width="12" height="10" fill="#fff" stroke="#22343C"/><rect x="288" y="172" width="54" height="38" rx="2" fill="#FFF8DC" stroke="#22343C"/><text x="315" y="185" text-anchor="middle" font-size="9">Metamizol</text><text x="315" y="196" text-anchor="middle" font-size="8.5">geöffnet am:</text><text x="315" y="206" text-anchor="middle" font-size="9">______</text>
+<rect x="352" y="166" width="30" height="52" rx="5" fill="#22343C"/><rect x="355" y="172" width="24" height="38" fill="#9CC7D3"/><text x="367" y="188" text-anchor="middle" font-size="8">3 neue</text><text x="367" y="198" text-anchor="middle" font-size="8">Chats</text>
+<path d="M310 226h50l-4 24h-42z" fill="#F2C94C" stroke="#22343C" stroke-width="1.5"/><text x="335" y="242" text-anchor="middle" font-size="9">Abwurf</text></g>`;
+window.PUFFER={
+key:'zusatz-medikamente',
+titel:'Zusatzspiele Medikamente',
+themen:{
+ pharma:{n:'Pharmakologie',farbe:'#1B6675',hell:'#E6F1F3',titel:['Ein Anfang. Die Erklärungen lohnen sich.','Gut gearbeitet!','Sehr sicher!']},
+ management:{n:'Medikationsmanagement',farbe:'#8A4B12',hell:'#F8EEE4',titel:['Ein Anfang. Schauen Sie die Regeln noch einmal an.','Gut kontrolliert!','Ihnen entgeht nichts!']},
+ btm:{n:'Betäubungsmittel',farbe:'#5B3F86',hell:'#EFEAF6',titel:['Ein Anfang. Bei BtM zählt jedes Detail.','Gut aufgepasst!','Absolut korrekt!']}
+},
+szenen:{richten},
+spiele:[
+{id:'med-entscheid',ab:1,typ:'zu',thema:'management',titel:'Wer entscheidet das?',auftrag:'Sie sind im ersten Ausbildungsjahr. Was tun Sie selbst, wann fragen Sie nach, was entscheidet die Ärztin?',kisten:['Das tue ich selbst','Erst Rücksprache mit der Pflegefachperson','Das entscheidet die Ärztin'],tipps:['Selbst: beobachten, zuhören, messen, weitergeben.','Rücksprache: alles, was die Gabe selbst betrifft oder unklar ist.','Ärztin: alles, was die Therapie verändert.'],karten:[
+ {s:'Puls und Blutdruck messen und dokumentieren',c:0},{s:'Beschwerden ernst nehmen und nachfragen',c:0},{s:'Eine auffällige Beobachtung sofort melden',c:0},{s:'Tablette geben, obwohl der Puls bei 48 liegt',c:1},{s:'Eine Kapsel öffnen',c:1},{s:'Bedarfsmedikament geben',c:1},{s:'Dosis halbieren',c:2},{s:'Metoprolol absetzen',c:2},{s:'Auf einen anderen Wirkstoff wechseln',c:2}]},
+{id:'med-dosis',ab:2,typ:'wisch',thema:'pharma',titel:'Stimmt die Dosis?',auftrag:'Rechnen Sie nach. Stimmt das Ergebnis? Danach können Sie aufhören oder schwerere Aufgaben lösen.',karten:[
+ {s:'Verordnet: 10 mg. Eine Tablette hat 5 mg. Ergebnis: 2 Tabletten.',a:1,w:'10 : 5 = 2 Tabletten.'},
+ {s:'Verordnet: 1 g. Eine Tablette hat 500 mg. Ergebnis: 1 Tablette.',a:0,w:'1 g sind 1000 mg. 1000 : 500 = 2 Tabletten.'},
+ {s:'0,25 g sind 250 mg.',a:1,w:'1 g sind 1000 mg.'},
+ {s:'20 Tropfen sind 1 ml. Dann sind 40 Tropfen 2 ml.',a:1,w:'40 : 20 = 2 ml.'},
+ {s:'Verordnet: 2,5 mg. Eine Tablette hat 5 mg und ist teilbar. Ergebnis: 2 Tabletten.',a:0,w:'2,5 : 5 = 0,5. Das ist eine halbe Tablette. Teilen nur, wenn die Packungsbeilage es erlaubt.'},
+ {s:'Verordnet: 1000 mg. 20 Tropfen enthalten 500 mg. Ergebnis: 20 Tropfen.',a:0,w:'1000 mg sind doppelt so viel wie 500 mg. Also 40 Tropfen.'},
+ {z:1,s:'Verordnet: 200 mg. Der Saft enthält 40 mg pro ml. Ergebnis: 5 ml.',a:1,w:'200 : 40 = 5 ml.'},
+ {z:1,s:'Verordnet: 15 mg pro kg. Das Kind wiegt 8 kg. Ergebnis: 12 mg.',a:0,w:'15 × 8 = 120 mg. Mit 12 mg bekäme das Kind nur ein Zehntel.'},
+ {z:1,s:'Dreimal täglich 2 Tabletten zu 500 mg sind 3 g am Tag.',a:1,w:'3 × 2 × 500 mg = 3000 mg = 3 g.'},
+ {z:1,s:'80 mg im Blut, Halbwertszeit 4 Stunden. Nach 8 Stunden sind noch 20 mg da.',a:1,w:'Nach 4 Stunden 40 mg, nach 8 Stunden 20 mg.'},
+ {z:1,s:'50 Mikrogramm sind 0,5 Milligramm.',a:0,w:'1000 Mikrogramm sind 1 Milligramm. 50 Mikrogramm sind 0,05 mg.'}]},
+{id:'med-begriffe',ab:4,typ:'zu',thema:'pharma',titel:'Stationen eines Wirkstoffs',auftrag:'Welcher Vorgang gehört zu welchem Fachbegriff?',kisten:['Resorption (Aufnahme)','Distribution (Verteilung)','Metabolisierung (Abbau)','Elimination (Ausscheidung)'],tipps:['Resorption: Der Wirkstoff gelangt ins Blut.','Distribution: Das Blut verteilt den Wirkstoff im Körper.','Metabolisierung: Enzyme verändern den Wirkstoff chemisch.','Elimination: Wirkstoff und Abbauprodukte verlassen den Körper.'],karten:[
+ {s:'Der Wirkstoff tritt durch die Darmwand.',c:0},{s:'Fentanyl gelangt aus dem Pflaster durch die Haut ins Blut.',c:0},{s:'Ein fettlöslicher Stoff gelangt ins Fettgewebe.',c:1},{s:'Der Wirkstoff erreicht mit dem Blut das Herz.',c:1},{s:'Leberenzyme bauen den Wirkstoff um.',c:2},{s:'Grapefruitsaft hemmt den Abbau von Simvastatin.',c:2},{s:'Die Nieren filtern Abbauprodukte in den Urin.',c:3},{s:'Reste werden über Galle und Stuhl ausgeschieden.',c:3}]},
+{id:'med-isbar',ab:5,typ:'zu',thema:'pharma',titel:'ISBAR: Welcher Satz gehört wohin?',auftrag:'Frau Kolbe ist gestürzt. Ordnen Sie die Sätze der Meldung zu.',kisten:['Identifikation','Situation','Background','Assessment','Recommendation'],tipps:['Identifikation: Wer spricht, und um wen geht es?','Situation: Was ist gerade passiert, welche Werte liegen vor?','Background: Vorgeschichte und Medikamente.','Assessment: Meine Einschätzung.','Recommendation: Was brauche ich?'],karten:[
+ {s:'„Amira, Auszubildende auf Station 3.“',c:0},{s:'„Es geht um Frau Kolbe, 84 Jahre.“',c:0},{s:'„Sie ist gestürzt und hat sich den Kopf gestoßen.“',c:1},{s:'„RR 95/55, Puls 88, sie ist wach.“',c:1},{s:'„Sie nimmt Apixaban wegen Vorhofflimmern.“',c:2},{s:'„Seit einer Woche nimmt sie zusätzlich Ibuprofen.“',c:2},{s:'„Ich befürchte eine Blutung.“',c:3},{s:'„Bitte kommen Sie sofort.“',c:4},{s:'„Sollen wir die Morgenmedikamente zurückhalten?“',c:4}]},
+{id:'med-richten',ab:7,typ:'such',thema:'management',szene:'richten',titel:'Der Richteplatz',auftrag:'Die Kollegin wurde beim Richten für Herrn Becker weggerufen. Finden Sie acht Fehler und wählen Sie jeweils die richtige Maßnahme.',punkte:[
+ {id:'allergie',x:49,y:180,r:26,bad:1,t:'Amoxicillin trotz Penicillin-Allergie',w:'Amoxicillin ist ein Penicillin. Es steht auch nicht im Plan.',o:['Nicht richten und sofort Rücksprache mit Pflegefachperson und Ärztin halten','Nur die halbe Dosis richten','Richten und nach der Gabe gut beobachten']},
+ {id:'verfall',x:49,y:228,r:23,bad:1,t:'Ramipril ist verfallen',w:'Nach dem Verfallsdatum sind Wirkung und Sicherheit nicht mehr garantiert.',o:['Aussortieren, neue Packung verwenden und Vorrat prüfen','Noch schnell aufbrauchen','In den Kühlschrank legen']},
+ {id:'name',x:173,y:178,r:25,bad:1,t:'Dispenser nur mit Zimmer und Bettplatz beschriftet',w:'Menschen wechseln Zimmer und Betten. Eindeutig sind nur Name und Geburtsdatum.',o:['Mit Vorname, Nachname und Geburtsdatum beschriften','Zusätzlich die Station aufschreiben','Den Dispenser auf das richtige Bett legen']},
+ {id:'lose',x:126,y:238,r:16,bad:1,t:'Lose Tablette ohne Verpackung',w:'Niemand kann sicher sagen, was das ist und woher sie kommt.',o:['Nicht verwenden, fachgerecht entsorgen und klären, wo eine Tablette fehlt','In das leere Mittagsfach legen','Mit einer ähnlichen Packung vergleichen und einsortieren']},
+ {id:'moerser',x:192,y:232,r:23,bad:1,t:'Retard-Tablette wurde gemörsert',w:'Der Wirkstoff wird dann auf einmal frei. Puls und Blutdruck können gefährlich absinken.',o:['Verwerfen und nach einer geeigneten Form fragen','In Joghurt einrühren','Über den Tag verteilt geben']},
+ {id:'anbruch',x:308,y:190,r:25,bad:1,t:'Tropfen ohne Anbruchdatum',w:'Ohne Anbruchdatum ist die Haltbarkeit nach dem Öffnen unklar.',o:['Nicht verwenden, neue Flasche öffnen und Datum notieren','Das heutige Datum eintragen','Am Geruch prüfen']},
+ {id:'btm',x:206,y:62,r:36,bad:1,t:'BtM-Schrank offen, Schlüssel steckt',w:'BtM müssen immer verschlossen sein. Den Schlüssel trägt die verantwortliche Pflegefachperson bei sich.',o:['Sofort verschließen lassen, Bestand zu zweit prüfen und melden','Tür anlehnen, bis die Kollegin zurück ist','Den Schlüssel in die Schublade legen']},
+ {id:'handy',x:367,y:192,r:24,bad:1,t:'Privates Handy am Richteplatz',w:'Ablenkung ist eine häufige Fehlerursache. Außerdem ist es ein Hygieneproblem.',o:['Weglegen, Fläche und Hände desinfizieren, Richten neu kontrollieren','Stummschalten und liegen lassen','Nur für die Taschenrechner-App nutzen']},
+ {id:'temp',x:333,y:35,r:26,bad:0,t:'Raumtemperatur',w:'21 °C liegen im üblichen Bereich von 15 bis 25 °C.'},
+ {id:'plan',x:70,y:56,r:42,bad:0,t:'Medikationsplan',w:'Der Plan liegt sichtbar bereit und nennt die Allergie.'},
+ {id:'desi',x:300,y:96,r:22,bad:0,t:'Händedesinfektion',w:'Sie gehört an den Richteplatz.'},
+ {id:'abwurf',x:335,y:240,r:16,bad:0,t:'Abwurfbehälter',w:'Er steht griffbereit, so ist es richtig.'}]},
+{id:'med-btm',ab:11,typ:'wisch',thema:'btm',titel:'BtM im Stationsalltag',auftrag:'Korrekt oder nicht? Achten Sie auf jedes Detail.',karten:[
+ {s:'BtM dürfen für ein paar Minuten bei den anderen Medikamenten liegen.',a:0,w:'Sie werden immer getrennt und verschlossen aufbewahrt, auch für kurze Zeit.'},
+ {s:'Ein falscher Eintrag im BtM-Buch wird lesbar durchgestrichen und abgezeichnet.',a:1,w:'Nichts überkleben, nichts löschen. Datum und Unterschrift gehören dazu.'},
+ {s:'Bei der Vernichtung reicht ein Zeuge.',a:0,w:'Eine Person vernichtet, zwei weitere sind Zeugen. Alle drei unterschreiben.'},
+ {s:'Bestand 17, die Apotheke liefert 30, Frau Lang bekommt 2. Neuer Bestand: 45.',a:1,w:'17 + 30 − 2 = 45.'},
+ {s:'Fehlt eine Tablette, passt man den Bestand im Buch an.',a:0,w:'Nichts verändern. Zu zweit nachzählen und sofort Leitung und Ärztin informieren.'},
+ {s:'Eine neue ärztliche Verordnung ändert den Bestand im BtM-Buch nicht.',a:1,w:'Erst die Entnahme wird eingetragen. Die Verordnung gehört in die Akte.'},
+ {s:'Auszubildende dürfen Morphin allein geben, wenn sie die 6 R beherrschen.',a:0,w:'Eine Pflegefachperson ist die ganze Zeit dabei.'},
+ {s:'Der BtM-Schlüssel wird persönlich übergeben.',a:1,w:'Er liegt nie in einer Schublade und hängt nie am Haken.'}]}
+]};
+})();
+</script>
+<script>
+{
+const D=window.PUFFER||{themen:{},szenen:{},spiele:[]};
+const TOP=D.themen,SC=D.szenen,GAMES=D.spiele;
+const KEY=D.key||'zusatz-med';
+const P=new URLSearchParams(location.search);
+const EMBED=P.get('embed')==='1';
+if(EMBED)document.body.classList.add('embed');
+const TYP={such:{n:'Fehlersuchbild',m:'ca. 8 Min.'},wisch:{n:'Stimmt oder Quatsch?',m:'ca. 6 Min.'},zu:{n:'Zuordnen',m:'ca. 8 Min.'}};
+const POS=['Richtig.','Genau so.','Fachlich richtig.','Gut erkannt.'];
+const NEG=['Nicht richtig.','Leider nicht.','Lesen Sie die Erklärung.'];
+const NOPE=['Das passt nicht. Überlegen Sie noch einmal.','Noch nicht richtig.'];
+const MISS=['Hier ist alles in Ordnung. Suchen Sie weiter.','Hier ist kein Fehler.'];
+const TIMEOUT=['Die Zeit ist um.'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let done={},zeit=false;
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}').done||{}}catch(e){}
+if(P.get('zeit')==='1')zeit=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({done}))}catch(e){}};
+
+const app=document.getElementById('app');
+let keyFn=null,timer=null;
+const stopT=()=>{if(timer){clearInterval(timer);timer=null}};
+document.addEventListener('keydown',e=>{if(keyFn)keyFn(e)});
+const stars=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
+
+function home(){
+ keyFn=null;stopT();
+ const n=GAMES.filter(g=>done[g.id]).length;
+ app.innerHTML=`${EMBED?'':`<h1>${esc(D.titel||"Zusatzspiele")}</h1><p class="lead">Sie sind früher fertig? Wählen Sie das Spiel zu Ihrem Arbeitsblatt (AB) oder eins, auf das Sie Lust haben.</p>`}
+ <div class="cases">${GAMES.map(card).join('')}</div>
+ ${n?`<p class="note" style="margin-top:12px">${n} von ${GAMES.length} Spielen geschafft</p>`:''}`;
+ app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.g});
+ sizeUp();
+}
+function card(g){
+ const nz=g.karten?g.karten.filter(k=>k.z).length:0;
+ const t=TOP[g.thema]||{farbe:'#0C3C5D'};
+ const desc={such:g.punkte?g.punkte.filter(p=>p.bad).length+' Fehler im Bild finden':'',wisch:'Stimmt oder Quatsch?'+(nz?' Mit Zusatz':''),zu:'Karten zuordnen'}[g.typ];
+ return `<button class="case" data-g="${esc(g.id)}" style="--tf:${esc(t.farbe)};--tc:${esc(t.hell||'#EEF3F7')}"><span class="thumb ab"><small>AB</small>${esc(g.ab)}</span>
+ <span class="cb"><strong>${esc(g.titel)}</strong><small>${esc(desc)} · ${TYP[g.typ].m}</small>${done[g.id]?`<em class="done">✓ geschafft ${'★'.repeat(done[g.id])}</em>`:''}</span><span class="arr" aria-hidden="true">›</span></button>`;
+}
+function head(g){
+ const t=TOP[g.thema]||{n:g.thema};
+ return `<button class="back" id="bk">‹ Alle Spiele</button>
+ <p class="eyebrow">AB ${esc(g.ab)}</p><h1 style="font-size:24px">${esc(g.titel)}</h1><div class="task">${esc(g.auftrag)}</div>`;
+}
+function bindBack(){document.getElementById('bk').onclick=goHome}
+function goHome(){stopT();if(location.hash.length>1)location.hash='';else home();sizeUp(true)}
+
+function end(g,n,sum){
+ keyFn=null;stopT();
+ done[g.id]=Math.max(done[g.id]||0,n);save();
+ const t=TOP[g.thema]||{titel:['Geschafft!','Gut gemacht!','Super!']};
+ app.innerHTML=head(g)+`<div class="card res-card"><div class="stars" aria-label="${n} von 3 Sternen">${stars(n)}</div><div style="flex:1 1 220px"><h2>${esc(t.titel[n-1])}</h2><p class="note" style="margin:2px 0 0">${esc(sum.line)}</p></div>
+ <div class="row"><button class="btn main" id="again">Nochmal spielen</button><button class="btn" id="other">Anderes Spiel</button></div></div>
+ ${sum.html?`<div class="card"><h2 style="margin-bottom:6px">Zum Mitnehmen</h2>${sum.html}</div>`:''}`;
+ bindBack();
+ document.getElementById('again').onclick=()=>start(g);
+ document.getElementById('other').onclick=goHome;
+ window.scrollTo(0,0);sizeUp(true);
+}
+
+/* ---------- Fehlersuchbild mit Maßnahmenfrage ---------- */
+function such(g){
+ const sc=SC[g.szene]||'',W=typeof sc==='string'?400:sc.w,H=typeof sc==='string'?260:sc.h,k=W/400;
+ const bad=g.punkte.filter(s=>s.bad),found=new Set();let miss=0,hints=0,right=0,busy=false;const wrongM=[];
+ app.innerHTML=head(g)+`<div class="card"><div class="bar"><b id="cnt"></b><span class="pill" id="mc"></span><button class="btn" id="hint">Tipp (kostet Punkte)</button></div>
+ <div class="scene"><svg id="sv" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bild zur Fehlersuche">${typeof sc==='string'?sc:`<image href="${esc(sc.img)}" width="${W}" height="${H}"/>`}<g id="marks"></g>${g.punkte.map(s=>`<circle class="hit" data-id="${esc(s.id)}" cx="${s.x}" cy="${s.y}" r="${s.r}"/>`).join('')}</svg></div>
+ ${typeof sc==='string'?'':`<p class="note" style="margin:6px 0 0">${sc.ki?'Bild mit KI erstellt · ':''}Zum Vergrößern mit zwei Fingern zoomen</p>`}<div class="fb" id="fb">Tippen Sie auf jeden Fehler, den Sie sehen.</div><div id="qa"></div><ol class="found" id="list"></ol></div>`;
+ bindBack();
+ const fb=(t,c)=>{const e=document.getElementById('fb');e.textContent=t;e.className='fb '+(c||'')};
+ const upd=()=>{document.getElementById('cnt').textContent=`${found.size} von ${bad.length} gefunden`;document.getElementById('mc').textContent=`Maßnahmen richtig: ${right}`+(miss?` · daneben: ${miss}`:'')};
+ upd();
+ const marks=document.getElementById('marks');
+ const finish=()=>{const p=right-miss*0.5-hints,n=p>=bad.length-1?3:p>=bad.length-3.5?2:1;
+  end(g,n,{line:`${bad.length} Fehler gefunden · ${right} von ${bad.length} Maßnahmen richtig · ${miss} daneben · ${hints} Tipp${hints===1?'':'s'}`,
+   html:'<ol class="found">'+bad.map(b=>`<li><b>${esc(b.t)}</b> – ${esc(b.w)}<br><span class="note">Maßnahme: ${esc(b.o[0])}</span></li>`).join('')+'</ol>'})};
+ const ask=s=>{
+  busy=true;const opts=shuffle(s.o.map((t,i)=>({t,ok:i===0})));
+  const q=document.getElementById('qa');
+  q.innerHTML=`<div class="q"><p>${esc(s.t)} – was tun Sie?</p>${opts.map((o,i)=>`<button class="btn" data-o="${i}">${esc(o.t)}</button>`).join('')}</div>`;
+  q.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+   if(!busy)return;busy=false;const o=opts[+b.dataset.o];
+   q.querySelectorAll('[data-o]').forEach((x,i)=>{x.disabled=true;if(opts[i].ok)x.classList.add('r')});
+   if(o.ok){right++;fb(pick(POS)+' '+s.w,'good')}else{b.classList.add('f');wrongM.push(s);fb(pick(NEG)+' '+s.w,'bad')}
+   const li=document.createElement('li');li.innerHTML='<b></b> – <span></span>';li.querySelector('b').textContent=s.t;li.querySelector('span').textContent=s.o[0];document.getElementById('list').appendChild(li);
+   upd();
+   if(found.size===bad.length){q.insertAdjacentHTML('beforeend','<button class="btn main" id="fin" style="margin-top:8px">Zur Auswertung</button>');document.getElementById('fin').onclick=finish}
+   else setTimeout(()=>{if(!busy)q.innerHTML=''},2600);
+  });
+  q.scrollIntoView({behavior:'smooth',block:'nearest'});
+ };
+ document.getElementById('sv').onclick=e=>{
+  if(busy){fb('Erst die Maßnahme wählen, dann weitersuchen.','');return}
+  const t=e.target.closest('.hit');
+  if(!t){miss++;fb(pick(MISS),'bad');upd();return}
+  const s=g.punkte.find(x=>x.id===t.dataset.id);
+  if(!s.bad){miss++;fb('Das ist in Ordnung: '+s.w,'bad');upd();return}
+  if(found.has(s.id)){fb('Das haben Sie schon gefunden.','');return}
+  found.add(s.id);document.getElementById('qa').innerHTML='';
+  marks.insertAdjacentHTML('beforeend',`<circle cx="${s.x}" cy="${s.y}" r="${s.r}" fill="rgba(31,122,77,.18)" stroke="#1f7a4d" stroke-width="${3*k}"/><circle cx="${s.x+s.r*.75}" cy="${s.y-s.r*.75}" r="${8*k}" fill="#1f7a4d" stroke="currentColor" stroke-width="${1.5*k}"/><text x="${s.x+s.r*.75}" y="${s.y-s.r*.75+4*k}" font-size="${11*k}" text-anchor="middle" fill="#fff" font-weight="700">${found.size}</text>`);
+  fb('Gefunden: '+s.t+'.','good');upd();ask(s);
+ };
+ document.getElementById('hint').onclick=()=>{
+  if(busy)return;const left=bad.filter(b=>!found.has(b.id));if(!left.length)return;
+  const s=pick(left);hints++;
+  marks.insertAdjacentHTML('beforeend',`<circle class="pulse" cx="${s.x}" cy="${s.y}" r="${s.r+10*k}" style="stroke-width:${4*k}px"/>`);
+  const p=marks.lastElementChild;setTimeout(()=>p.remove(),1700);
+  fb('Schauen Sie dort, wo es blinkt. (Tipps kosten Punkte.)','');
+ };
+}
+
+/* ---------- Stimmt oder Quatsch ---------- */
+function wisch(g){
+ const leicht=shuffle(g.karten.filter(c=>!c.z)),schwer=shuffle(g.karten.filter(c=>c.z)),cards=leicht.concat(schwer),L0=leicht.length;let i=0,ok=0,streak=0,best=0;const wrong=[];
+ const show=()=>{
+  stopT();const c=cards[i];
+  app.innerHTML=head(g)+`<div class="card"><div class="bar"><b>${i<L0?`Karte ${i+1} von ${L0}`:`Zusatz, schwer: ${i-L0+1} von ${schwer.length}`}</b><span class="pill">Richtig: ${ok}${streak>1?` · Serie: ${streak}`:''}</span></div>
+  <div class="prog"><i style="width:${(i<L0?i/L0:(i-L0)/schwer.length)*100}%"></i></div>
+  <div class="wc" id="wc"><span class="st n">QUATSCH</span><span class="st y">STIMMT</span><span id="txt"></span></div>
+  ${zeit?'<div class="tbar"><i id="tb" style="width:100%"></i></div>':''}
+  <div class="two" id="btns"><button class="btn no" id="bn">✗ Quatsch</button><button class="btn yes" id="by">✓ Stimmt</button></div>
+  <p class="note" style="text-align:center">Tastatur: ← Quatsch · → Stimmt</p></div>`;
+  bindBack();
+  document.getElementById('txt').textContent=c.s;
+  const wc=document.getElementById('wc');let sx=null,dx=0,ans=false;
+  const answer=(yes,late)=>{
+   if(ans)return;ans=true;keyFn=null;stopT();
+   const r=!late&&(yes?1:0)===c.a;if(r){ok++;streak++;best=Math.max(best,streak)}else{streak=0;wrong.push(c)}
+   wc.style.transform=late?'':`translateX(${yes?24:-24}px)`;
+   setTimeout(()=>{
+    wc.style.transform='';wc.className='wc res '+(r?'r':'f');
+    wc.innerHTML=`<div class="verd" style="color:var(${r?'--ok':'--bad'})"></div><div><b></b> <span></span></div>`;
+    wc.querySelector('.verd').textContent=late?pick(TIMEOUT):r?pick(POS):pick(NEG);
+    wc.querySelector('b').textContent=c.a?'Stimmt.':'Quatsch.';
+    wc.querySelector('span').textContent=c.w;
+    const last=i===cards.length-1,pause=!last&&i===L0-1;
+    document.getElementById('btns').innerHTML=`${pause?'<button class="btn" id="mehr">Schwere Aufgaben</button>':'<span></span>'}<button class="btn main" id="nx">${last||pause?'Fertig':'Weiter'}</button>`;
+    if(pause)document.getElementById('mehr').onclick=()=>{i++;show()};
+    const nx=document.getElementById('nx');nx.focus();
+    nx.onclick=()=>{if(last||pause){const q=ok/(i+1),n=q>=.9?3:q>=.7?2:1;
+      end(g,n,{line:`${ok} von ${i+1} richtig · beste Serie: ${best}${zeit?' · mit Zeitdruck':''}`,html:wrong.length?'<p>Diese Karten lohnen einen zweiten Blick:</p><ul class="found">'+wrong.map(w=>`<li><b>${w.a?'Stimmt':'Quatsch'}:</b> ${esc(w.s)}<br><span class="note">${esc(w.w)}</span></li>`).join('')+'</ul>':'<p>Alles richtig. Sehr gut!</p>'})}
+     else{i++;show()}};
+    keyFn=e=>{if(e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault();nx.click()}};
+   },180);
+  };
+  document.getElementById('bn').onclick=()=>answer(false);
+  document.getElementById('by').onclick=()=>answer(true);
+  keyFn=e=>{if(e.key==='ArrowLeft')answer(false);if(e.key==='ArrowRight')answer(true)};
+  if(zeit){const t0=Date.now(),L=20000,tb=document.getElementById('tb');
+   timer=setInterval(()=>{const r=1-(Date.now()-t0)/L;if(!document.body.contains(tb)){stopT();return}tb.style.width=Math.max(0,r*100)+'%';if(r<=0)answer(false,true)},100)}
+  const stY=wc.querySelector('.st.y'),stN=wc.querySelector('.st.n');
+  wc.onpointerdown=e=>{if(ans)return;sx=e.clientX;dx=0;wc.classList.add('drag');try{wc.setPointerCapture(e.pointerId)}catch(_){}};
+  wc.onpointermove=e=>{if(sx===null)return;dx=e.clientX-sx;wc.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;stY.style.opacity=Math.max(0,dx/90);stN.style.opacity=Math.max(0,-dx/90)};
+  const up=()=>{if(sx===null)return;sx=null;wc.classList.remove('drag');stY.style.opacity=0;stN.style.opacity=0;if(Math.abs(dx)>90)answer(dx>0);else wc.style.transform=''};
+  wc.onpointerup=up;wc.onpointercancel=up;
+ };
+ show();
+}
+
+/* ---------- Zuordnen (Tipp erst nach dem 2. Fehlversuch) ---------- */
+function zu(g){
+ const left=shuffle(g.karten.map((x,k)=>({...x,k,f:0})));const placed=g.kisten.map(()=>[]);let err=0,sel=null,msg={t:'Erst eine Karte antippen, dann das passende Feld.',c:''};
+ const render=()=>{
+  app.innerHTML=head(g)+`<div class="card"><div class="bar"><b>${g.karten.length-left.length} von ${g.karten.length} einsortiert</b><span class="pill" id="ec">${err?'Fehlversuche: '+err:''}</span></div>
+  <div class="pool">${left.map(x=>`<button class="it${sel===x.k?' sel':''}" data-k="${x.k}">${esc(x.s)}</button>`).join('')}</div>
+  <div class="boxes">${g.kisten.map((c,j)=>`<button class="box" data-c="${j}"><b>${esc(c)}</b>${placed[j].map(p=>`<span>${esc(p)}</span>`).join('')}</button>`).join('')}</div>
+  <div class="fb ${msg.c}" id="fb"></div></div>`;
+  bindBack();
+  document.getElementById('fb').textContent=msg.t;
+  app.querySelectorAll('.it').forEach(b=>{const x=left.find(y=>y.k==b.dataset.k);b.onclick=()=>{sel=sel===x.k?null:x.k;msg={t:sel===null?'Abgewählt.':'Tippen Sie jetzt auf das passende Feld.',c:''};render()}});
+  app.querySelectorAll('.box').forEach(b=>{const j=+b.dataset.c;
+   b.onclick=()=>{
+    const f=document.getElementById('fb');
+    if(sel===null){f.className='fb';f.textContent='Erst eine Karte antippen, dann das Feld.';return}
+    const x=left.find(y=>y.k===sel);
+    if(x.c===j){placed[j].push(x.s);left.splice(left.indexOf(x),1);sel=null;msg={t:pick(POS),c:'good'};
+     if(!left.length){const n=err<=1?3:err<=4?2:1;
+      end(g,n,{line:`Alles einsortiert · ${err} Fehlversuch${err===1?'':'e'}`,html:g.kisten.map((c,k)=>`<p><b>${esc(c)}</b><br><span class="note">${esc(g.tipps[k])}</span></p>`).join('')});return}
+     render()}
+    else{err++;x.f++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+     f.className='fb bad';f.textContent=x.f>=2?'Tipp: '+g.tipps[x.c]:pick(NOPE);
+     document.getElementById('ec').textContent='Fehlversuche: '+err}
+   }});
+ };
+ render();
+}
+
+function sizeUp(top){if(!EMBED)return;try{parent.postMessage({app:'puffer195',h:Math.ceil(app.getBoundingClientRect().bottom+window.scrollY)+12,top:!!top},'*')}catch(e){}}
+if(EMBED){try{new ResizeObserver(()=>sizeUp()).observe(document.body)}catch(e){}}
+function start(g){keyFn=null;stopT();({such,wisch,zu})[g.typ](g);window.scrollTo(0,0);sizeUp(true)}
+function route(){const id=location.hash.slice(1)||P.get('spiel')||'';const g=GAMES.find(x=>x.id===id);g?start(g):home()}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
